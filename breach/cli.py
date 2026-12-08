@@ -79,7 +79,14 @@ def install_hook(path, force=False):
                 raise BreachError(f"{target} already exists. Use --force to replace it.")
     python = sys.executable.replace("\\", "/")
     with open(target, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(f'#!/bin/sh\n{HOOK_MARKER}\n"{python}" -m breach --quiet .\n')
+        fh.write(
+            f"#!/bin/sh\n{HOOK_MARKER}\n"
+            f'if [ ! -x "{python}" ]; then\n'
+            f'  echo "breach: {python} no longer exists. Run breach --install-hook again." >&2\n'
+            f"  exit 1\n"
+            f"fi\n"
+            f'"{python}" -m breach --quiet .\n'
+        )
     os.chmod(target, 0o755)
     return target
 

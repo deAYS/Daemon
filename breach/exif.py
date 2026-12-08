@@ -24,6 +24,9 @@ def _find_tiff(data):
         pos = 2
         while pos + 4 <= len(data) and data[pos] == 0xFF:
             marker = data[pos + 1]
+            if marker == 0xFF:  # fill byte before the real marker
+                pos += 1
+                continue
             if marker == 0xDA:  # start of image data, no metadata after this
                 return None
             length = struct.unpack(">H", data[pos + 2:pos + 4])[0]
