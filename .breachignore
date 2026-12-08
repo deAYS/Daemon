@@ -1,0 +1,2 @@
+# The tests build fake secrets, paths and addresses on purpose.
+tests/
